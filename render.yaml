@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: foodcycle-2030
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/foodcycle.db
+    disk:
+      name: foodcycle-data
+      mountPath: /var/data
+      sizeGB: 1
